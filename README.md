@@ -2,6 +2,9 @@
 
 Abre Kitty con una imagen de fondo elegida al azar en cada ejecución del atajo de Hyprland. El lanzador pasa la imagen directamente a Kitty, sin usar control remoto desde fish.
 
+![example](./img/xample.png)
+
+
 ## Requisitos
 
 - Linux con Bash 4+
