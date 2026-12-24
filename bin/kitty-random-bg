@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+background_dir="${KITTY_RANDOM_BG_DIR:-$HOME/Imágenes/background kitty}"
+kitty_bin="${KITTY_BIN:-kitty}"
+
+if [[ ! -d "$background_dir" ]]; then
+    printf 'kitty-random-bg: no existe el directorio de fondos: %s\n' "$background_dir" >&2
+    exit 1
+fi
+
+mapfile -d '' backgrounds < <(
+    find "$background_dir" -maxdepth 1 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
+        -print0
+)
+
+if ((${#backgrounds[@]} == 0)); then
+    printf 'kitty-random-bg: no hay imágenes compatibles en: %s\n' "$background_dir" >&2
+    exit 1
+fi
+
+image="${backgrounds[RANDOM % ${#backgrounds[@]}]}"
+exec "$kitty_bin" \
+    -o "background_image=$image" \
+    -o "background_image_layout=scaled" \
+    -o "background_tint=0.85" \
+    "$@"
